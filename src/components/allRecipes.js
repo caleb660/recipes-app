@@ -35,7 +35,7 @@ const AllRecipes = () => {
     const getAllRecipes = () => {
         if (recipes.length !== 0) {
             return (
-                <div className="allRecipes recipe-index">
+                <div className="allRecipes">
                     {arrangeRecipes("Appetizers, Beverages", recipes.filter(r => r.category === "Appetizers, Beverages").sort(sortAlpha))}
                     {arrangeRecipes("Soups, Salads", recipes.filter(r => r.category === "Soups, Salads").sort(sortAlpha))}
                     {arrangeRecipes("Breads, Rolls", recipes.filter(r => r.category === "Breads, Rolls").sort(sortAlpha))}
@@ -57,7 +57,7 @@ const AllRecipes = () => {
     return (
         <div>
             <Toolbar/>
-            <main className="page">
+            <main className="page page--recipes">
                 {getAllRecipes()}
             </main>
         </div>

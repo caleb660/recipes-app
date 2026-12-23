@@ -146,7 +146,6 @@ img {
 
 .recipe-card-shell,
 .recipe-article,
-.recipe-index,
 .addForm {
     background-color: var(--bg-recipe-card);
     border: 1px solid var(--border-subtle);
@@ -178,6 +177,10 @@ img {
 
 .page--home {
     text-align: center;
+}
+
+.page--recipes {
+    background-color: var(--bg-recipe-card);
 }
 
 /* —— Site header (white bar, mockup style) —— */
@@ -280,14 +283,10 @@ img {
 
 /* —— Recipe list —— */
 
-.recipe-index {
-    padding: var(--space-6) var(--space-6) var(--space-8);
-}
-
-@media (min-width: 640px) {
-    .recipe-index {
-        padding: var(--space-8) var(--space-10) var(--space-12);
-    }
+.allRecipes {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
 }
 
 .recipe-category {
@@ -822,7 +821,6 @@ img {
 
     .recipe-card-shell,
     .recipe-article,
-    .recipe-index,
     .addForm {
         box-shadow: none !important;
         border: none !important;
