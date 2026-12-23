@@ -1,13 +1,13 @@
 {
   "files": {
-    "main.css": "/recipes-app/static/css/main.cd5af65e.css",
-    "main.js": "/recipes-app/static/js/main.0ca6575a.js",
+    "main.css": "/recipes-app/static/css/main.602403ef.css",
+    "main.js": "/recipes-app/static/js/main.01801cf5.js",
     "index.html": "/recipes-app/index.html",
-    "main.cd5af65e.css.map": "/recipes-app/static/css/main.cd5af65e.css.map",
-    "main.0ca6575a.js.map": "/recipes-app/static/js/main.0ca6575a.js.map"
+    "main.602403ef.css.map": "/recipes-app/static/css/main.602403ef.css.map",
+    "main.01801cf5.js.map": "/recipes-app/static/js/main.01801cf5.js.map"
   },
   "entrypoints": [
-    "static/css/main.cd5af65e.css",
-    "static/js/main.0ca6575a.js"
+    "static/css/main.602403ef.css",
+    "static/js/main.01801cf5.js"
   ]
 }
