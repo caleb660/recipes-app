@@ -782,6 +782,22 @@ img {
 
 /* —— Loading —— */
 
+.recipes-load-error {
+    max-width: 32rem;
+    margin: var(--space-8) auto;
+    padding: var(--space-6);
+    text-align: center;
+    color: var(--text-primary);
+    background-color: var(--bg-callout);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-2xl);
+}
+
+.recipes-load-error__hint {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+}
+
 .loading-state,
 .centerBlock {
     display: flex;

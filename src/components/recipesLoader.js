@@ -1,7 +1,7 @@
 import {useEffect, useRef} from 'react';
 import {useDispatch, useSelector} from 'react-redux';
 import {fetchRecipes} from '../google/sheetsClient';
-import {setRecipes} from '../redux/recipeSlice';
+import {setRecipes, setRecipesLoadFailed} from '../redux/recipeSlice';
 
 /**
  * Loads recipes with the public API key (no Google sign-in).
@@ -9,10 +9,11 @@ import {setRecipes} from '../redux/recipeSlice';
 const RecipesLoader = () => {
     const dispatch = useDispatch();
     const recipesLoaded = useSelector((state) => state.recipes.recipesLoaded);
+    const recipesLoadFailed = useSelector((state) => state.recipes.recipesLoadFailed);
     const fetchStarted = useRef(false);
 
     useEffect(() => {
-        if (recipesLoaded || fetchStarted.current) {
+        if (recipesLoaded || recipesLoadFailed || fetchStarted.current) {
             return;
         }
 
@@ -27,12 +28,15 @@ const RecipesLoader = () => {
             .catch((error) => {
                 fetchStarted.current = false;
                 console.error('Failed to load recipes', error);
+                if (!cancelled) {
+                    dispatch(setRecipesLoadFailed());
+                }
             });
 
         return () => {
             cancelled = true;
         };
-    }, [dispatch, recipesLoaded]);
+    }, [dispatch, recipesLoaded, recipesLoadFailed]);
 
     return null;
 };

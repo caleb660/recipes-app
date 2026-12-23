@@ -6,6 +6,7 @@ import {useSelector} from "react-redux";
 
 const AllRecipes = () => {
     const recipes = useSelector((state) => state.recipes.recipesCaleb);
+    const recipesLoadFailed = useSelector((state) => state.recipes.recipesLoadFailed);
 
     const arrangeRecipes = (header, arr) => {
         if (arr !== undefined && arr.length !== 0) {
@@ -43,6 +44,15 @@ const AllRecipes = () => {
                     {arrangeRecipes("Side Dishes", recipes.filter(r => r.category === "Side Dishes").sort(sortAlpha))}
                     {arrangeRecipes("Desserts", recipes.filter(r => r.category === "Desserts").sort(sortAlpha))}
                     {arrangeRecipes("Miscellaneous", recipes.filter(r => r.category === "Miscellaneous").sort(sortAlpha))}
+                </div>
+            );
+        } else if (recipesLoadFailed) {
+            return (
+                <div className="recipes-load-error" role="alert">
+                    <p>Could not load recipes. The site may be missing its Google Sheets API key in the published build.</p>
+                    <p className="recipes-load-error__hint">
+                        Try again later, or open this app from a device that has loaded recipes before.
+                    </p>
                 </div>
             );
         } else {

@@ -4,6 +4,7 @@ describe('recipeSlice auth vs recipes', () => {
     const baseState = {
         recipesCaleb: [],
         recipesLoaded: false,
+        recipesLoadFailed: false,
         isAuthenticated: false,
     };
 
