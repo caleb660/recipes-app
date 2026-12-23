@@ -4,10 +4,16 @@ const Main = () => {
     return (
         <div>
             <Toolbar/>
-            <header className="container center whiteNavy" id="home">
-                <h1 className="largeText">Wright Family Recipes</h1>
-                <img src="recipe_cover.png" alt="Recipe Cover" className="mainImage" width="992" height="1108"/>
-            </header>
+            <main className="page page--home" id="home">
+                <h1 className="home-hero__title">Wright Family Recipes</h1>
+                <img
+                    src="recipe_cover.png"
+                    alt="Recipe cover"
+                    className="home-hero__image"
+                    width="992"
+                    height="1108"
+                />
+            </main>
         </div>
     );
 };

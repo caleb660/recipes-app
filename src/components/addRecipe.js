@@ -5,16 +5,16 @@ import AddForm from './addForm';
 
 const AddRecipe = () => {
     return (
-        <div className="addRecipe">
+        <div>
             <Toolbar/>
-            <h2>
-                Add Recipe
-            </h2>
-            <div className="addForm">
-                <div className="innerForm">
-                    <AddForm/>
+            <main className="page page--narrow">
+                <h2>Add recipe</h2>
+                <div className="addForm">
+                    <div className="innerForm">
+                        <AddForm/>
+                    </div>
                 </div>
-            </div>
+            </main>
         </div>
     );
 };

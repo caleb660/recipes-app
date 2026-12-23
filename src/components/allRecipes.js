@@ -1,7 +1,6 @@
 import React from 'react';
 import {Link} from 'react-router-dom';
 
-import '../styling/main.css';
 import Toolbar from './toolbar';
 import {useSelector} from "react-redux";
 
@@ -11,16 +10,20 @@ const AllRecipes = () => {
     const arrangeRecipes = (header, arr) => {
         if (arr !== undefined && arr.length !== 0) {
             return (
-                <div>
-                    <div className="sectionHeader">{header}</div>
-                    {arr.map(recipe =>
-                        <Link key={recipe.id} to={"/recipes/" + recipe.id}>
-                            <div className="recipeTitle">
-                                {recipe.title}
-                            </div>
-                        </Link>
-                    )}
-                </div>
+                <section className="recipe-category" aria-labelledby={`category-${header.replace(/\W+/g, '-').toLowerCase()}`}>
+                    <h2 className="sectionHeader" id={`category-${header.replace(/\W+/g, '-').toLowerCase()}`}>
+                        {header}
+                    </h2>
+                    <div className="recipe-category__list">
+                        {arr.map(recipe =>
+                            <Link key={recipe.id} to={"/recipes/" + recipe.id}>
+                                <div className="recipeTitle">
+                                    {recipe.title}
+                                </div>
+                            </Link>
+                        )}
+                    </div>
+                </section>
             );
         }
     }
@@ -32,7 +35,7 @@ const AllRecipes = () => {
     const getAllRecipes = () => {
         if (recipes.length !== 0) {
             return (
-                <div className="allRecipes">
+                <div className="allRecipes recipe-index">
                     {arrangeRecipes("Appetizers, Beverages", recipes.filter(r => r.category === "Appetizers, Beverages").sort(sortAlpha))}
                     {arrangeRecipes("Soups, Salads", recipes.filter(r => r.category === "Soups, Salads").sort(sortAlpha))}
                     {arrangeRecipes("Breads, Rolls", recipes.filter(r => r.category === "Breads, Rolls").sort(sortAlpha))}
@@ -43,17 +46,20 @@ const AllRecipes = () => {
                 </div>
             );
         } else {
-            return <div className="centerBlock">
-                <div className="loader"></div>
-            </div>;
+            return (
+                <div className="loading-state">
+                    <div className="loader" role="status" aria-label="Loading recipes"/>
+                </div>
+            );
         }
     }
 
     return (
         <div>
-            <div className={'spacing'}/>
             <Toolbar/>
-            {getAllRecipes()}
+            <main className="page">
+                {getAllRecipes()}
+            </main>
         </div>
     );
 };

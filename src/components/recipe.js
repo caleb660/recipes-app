@@ -1,4 +1,3 @@
-import '../styling/main.css';
 import React, {useState, useEffect} from 'react';
 import Toolbar from './toolbar'
 import {useSelector} from "react-redux";
@@ -29,16 +28,110 @@ const Recipe = () => {
         return string.split(/\r?\n/);
     }
 
-    const getBrokenString = (arr) => {
-        if (arr !== undefined) {
-            return (
-                arr.map(value =>
-                    <div key={value}>
-                        {value}
-                        <br/>
-                    </div>
-                ));
+    const getSubsectionTitle = (line) => {
+        const trimmed = String(line).trim();
+        const match = trimmed.match(/^([^:]+):\s*$/);
+        if (!match) {
+            return null;
         }
+        const title = match[1].trim();
+        return title.length > 0 ? title : null;
+    }
+
+    const groupLinesBySubsection = (lines) => {
+        const groups = [{title: null, lines: []}];
+        for (const line of lines) {
+            const trimmed = String(line).trim();
+            if (!trimmed) {
+                continue;
+            }
+            const subsectionTitle = getSubsectionTitle(line);
+            if (subsectionTitle) {
+                groups.push({title: subsectionTitle, lines: []});
+                continue;
+            }
+            groups[groups.length - 1].lines.push(line);
+        }
+        return groups.filter((group) => group.title || group.lines.length > 0);
+    }
+
+    const getIngredientLines = (arr) => {
+        if (arr === undefined) {
+            return null;
+        }
+        const groups = groupLinesBySubsection(arr);
+        let ingredientIndex = 0;
+
+        return (
+            <div className="ingredient-list" key={recipe.title}>
+                {groups.map((group, groupIndex) => (
+                    <div key={`ingredient-group-${groupIndex}`} className="ingredient-group">
+                        {group.title ? (
+                            <h3 className="recipe-subsection-header">{group.title}</h3>
+                        ) : null}
+                        {group.lines.length > 0 ? (
+                            <ul className="ingredient-group__list">
+                                {group.lines.map((value) => {
+                                    const id = `ingredient-${ingredientIndex}`;
+                                    ingredientIndex += 1;
+                                    return (
+                                        <li key={id} className="ingredient-item">
+                                            <label className="ingredient-item__label" htmlFor={id}>
+                                                <input
+                                                    id={id}
+                                                    type="checkbox"
+                                                    className="recipe-checkbox"
+                                                />
+                                                <span className="ingredient-text">{value}</span>
+                                            </label>
+                                        </li>
+                                    );
+                                })}
+                            </ul>
+                        ) : null}
+                    </div>
+                ))}
+            </div>
+        );
+    }
+
+    const getDirectionSteps = (arr) => {
+        if (arr === undefined) {
+            return null;
+        }
+        const groups = groupLinesBySubsection(arr);
+        let stepIndex = 0;
+
+        return (
+            <div className="recipe-steps-wrapper">
+                {groups.map((group, groupIndex) => (
+                    <div key={`direction-group-${groupIndex}`} className="direction-group">
+                        {group.title ? (
+                            <h3 className="recipe-subsection-header">{group.title}</h3>
+                        ) : null}
+                        {group.lines.length > 0 ? (
+                            <ol className="recipe-steps">
+                                {group.lines.map((value) => {
+                                    stepIndex += 1;
+                                    const stepNumber = stepIndex;
+                                    return (
+                                        <li key={`step-${stepNumber}`} className="recipe-step">
+                                            <span
+                                                className="recipe-step__number font-serif-editorial"
+                                                aria-hidden="true"
+                                            >
+                                                {stepNumber}
+                                            </span>
+                                            <p className="recipe-step__text">{value}</p>
+                                        </li>
+                                    );
+                                })}
+                            </ol>
+                        ) : null}
+                    </div>
+                ))}
+            </div>
+        );
     }
 
     const getRecipeOrLoader = () => {
@@ -50,41 +143,42 @@ const Recipe = () => {
             );
         } else if (Object.keys(recipe).length !== 0) {
             return (
-                <div>
+                <article className="recipe-article">
                     <h1 className="recipeHeader">
                         {recipe.title}
                     </h1>
-                    <h4 className="recipeSubHeader">
+                    <h2 className="recipeSubHeader">
                         Ingredients
-                    </h4>
-                    <div className="recipeSection">
-                        {getBrokenString(recipe.ingredients)}
+                    </h2>
+                    <div className="recipeSection recipeSection--ingredients recipe-section-block">
+                        {getIngredientLines(recipe.ingredients)}
                     </div>
-                    <h4 className="recipeSubHeader">
+                    <h2 className="recipeSubHeader">
                         Directions
-                    </h4>
-                    <div className="recipeSection">
-                        {getBrokenString(recipe.directions)}
+                    </h2>
+                    <div className="recipeSection recipeSection--directions recipe-section-block">
+                        {getDirectionSteps(recipe.directions)}
                     </div>
-                    <div className="contributorSection">
-                        Type: {recipe.category}
-                    </div>
-                    <div className="contributorSection">
-                        Contributor: {recipe.contributor}
-                    </div>
-                </div>);
+                    <footer className="recipe-meta">
+                        <p className="recipe-meta__item">Type: {recipe.category}</p>
+                        <p className="recipe-meta__item">Contributor: {recipe.contributor}</p>
+                    </footer>
+                </article>);
         } else {
-            return <div className="centerBlock">
-                <div className="loader"></div>
-            </div>;
+            return (
+                <div className="loading-state">
+                    <div className="loader" role="status" aria-label="Loading recipe"/>
+                </div>
+            );
         }
     }
 
     return (
         <div>
             <Toolbar/>
-            <br/>
-            {getRecipeOrLoader()}
+            <main className="page page--narrow">
+                {getRecipeOrLoader()}
+            </main>
         </div>
     );
 };

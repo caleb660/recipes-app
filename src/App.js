@@ -6,6 +6,7 @@ import Main from "./components/main";
 import AddRecipe from "./components/addRecipe";
 import LoginPage from "./components/loginPage";
 import RecipesLoader from "./components/recipesLoader";
+import RecipesWakeLock from "./components/recipesWakeLock";
 import {ProtectedRoute} from "./components/protectedRoute";
 import {useSelector} from "react-redux";
 
@@ -14,6 +15,7 @@ const App = () => {
     return (
         <HashRouter>
             <RecipesLoader/>
+            <RecipesWakeLock/>
             <Routes>
                 <Route path="/" element={<Main/>}/>
                 <Route path="/login" element={<LoginPage/>}/>

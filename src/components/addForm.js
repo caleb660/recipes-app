@@ -56,10 +56,11 @@ const AddForm = props => {
         >
             {({handleSubmit, pristine, form, submitting}) => (
                 <form onSubmit={handleSubmit}>
-                    <div>
-                        <label>Title</label>
+                    <div className="field">
+                        <label htmlFor="recipe-title">Title</label>
                         <div>
                             <Field
+                                id="recipe-title"
                                 autoComplete="off"
                                 name="title"
                                 component="input"
@@ -69,11 +70,11 @@ const AddForm = props => {
                             />
                         </div>
                     </div>
-                    <br/>
-                    <div>
-                        <label>Contributor</label>
+                    <div className="field">
+                        <label htmlFor="recipe-contributor">Contributor</label>
                         <div>
                             <Field
+                                id="recipe-contributor"
                                 autoComplete="off"
                                 name="contributor"
                                 required
@@ -83,11 +84,10 @@ const AddForm = props => {
                             />
                         </div>
                     </div>
-                    <br/>
-                    <div>
-                        <label>Category</label>
+                    <div className="field">
+                        <label htmlFor="recipe-category">Category</label>
                         <div>
-                            <Field required name="category" component="select">
+                            <Field id="recipe-category" required name="category" component="select">
                                 <option/>
                                 <option value="Appetizers, Beverages">Appetizers, Beverages</option>
                                 <option value="Soups, Salads">Soups, Salads</option>
@@ -99,27 +99,32 @@ const AddForm = props => {
                             </Field>
                         </div>
                     </div>
-                    <br/>
-                    <div>
-                        <label>Ingredients</label>
+                    <div className="field">
+                        <label htmlFor="recipe-ingredients">Ingredients</label>
                         <div>
-                            <Field name="ingredients" component="textarea" required/>
+                            <Field id="recipe-ingredients" name="ingredients" component="textarea" required/>
                         </div>
                     </div>
-                    <br/>
-                    <div>
-                        <label>Directions</label>
+                    <div className="field">
+                        <label htmlFor="recipe-directions">Directions</label>
                         <div>
-                            <Field name="directions" component="textarea" required/>
+                            <Field id="recipe-directions" name="directions" component="textarea" required/>
                         </div>
                     </div>
-                    <br/>
                     <div className="buttonContainer">
-                        <button type="submit" disabled={pristine || submitting || isSubmitting}>
+                        <button
+                            type="submit"
+                            className="btn btn--primary"
+                            disabled={pristine || submitting || isSubmitting}
+                        >
                             Submit
                         </button>
-                        &nbsp;
-                        <button id="clearButton" type="button" onClick={form.reset}>
+                        <button
+                            id="clearButton"
+                            type="button"
+                            className="btn btn--secondary"
+                            onClick={form.reset}
+                        >
                             Clear
                         </button>
                     </div>

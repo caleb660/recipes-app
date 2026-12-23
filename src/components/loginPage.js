@@ -101,24 +101,25 @@ const LoginPage = () => {
     return (
         <div>
             <Toolbar/>
-            <br/>
-            <h1 className='center'>Authenticate With Google</h1>
-            <p className='center'>Sign in is only required when adding a recipe.</p>
-            {isGAPIInited && isGISInited ?
-
-                <div className={'center'}>
-                    {isAuthenticated ? (
-                        <button className={'loginButton'} onClick={logOut}>Logout</button>
-                    ) : (
-                        <button className={'loginButton'} onClick={logIn}>Login</button>
-                    )
-                    }
-                </div>
-
-                : <div className="centerBlock">
-                    <div className="loader"></div>
-                </div>
-            }
+            <main className="page page--narrow center">
+                <h1>Authenticate with Google</h1>
+                <p className="login-page__intro">
+                    Sign in is only required when adding a recipe.
+                </p>
+                {isGAPIInited && isGISInited ? (
+                    <div>
+                        {isAuthenticated ? (
+                            <button type="button" className="loginButton" onClick={logOut}>Logout</button>
+                        ) : (
+                            <button type="button" className="loginButton" onClick={logIn}>Login</button>
+                        )}
+                    </div>
+                ) : (
+                    <div className="loading-state">
+                        <div className="loader" role="status" aria-label="Loading sign-in"/>
+                    </div>
+                )}
+            </main>
         </div>
     );
 };
