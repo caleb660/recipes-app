@@ -245,6 +245,16 @@ img {
     color: var(--bg-recipe-card);
 }
 
+.nav-bar__link--active {
+    background-color: var(--accent-primary);
+    color: var(--bg-recipe-card);
+}
+
+.nav-bar__link--active:hover {
+    background-color: var(--accent-hover);
+    color: var(--bg-recipe-card);
+}
+
 .nav-bar__link:focus-visible {
     outline: 2px solid var(--accent-primary);
     outline-offset: 2px;
