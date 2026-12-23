@@ -2,11 +2,12 @@ import React, {useState} from 'react'
 import {Field, Form} from 'react-final-form'
 import {useDispatch} from "react-redux";
 import {setRecipe} from "../redux/recipeSlice";
+import {SHEET_RANGE, SPREADSHEET_ID} from "../google/sheetsClient";
 
 const makeRequest = async (values) => {
     const request = {
-        spreadsheetId: '11C_U7Xm2X43oT30uS2T4-T8HcrNLvfW-mYZKuhqEzNg',
-        range: 'recipeServerSpreadsheet!A2:E',
+        spreadsheetId: SPREADSHEET_ID,
+        range: SHEET_RANGE,
         valueInputOption: 'USER_ENTERED',
         insertDataOption: 'INSERT_ROWS',
         resource: {
@@ -25,7 +26,7 @@ const makeRequest = async (values) => {
             } else {
                 alert("The recipe could not be saved. Try again later");
             }
-            throw "no-save";
+            throw new Error("no-save");
         });
 }
 

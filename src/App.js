@@ -5,31 +5,25 @@ import Recipe from "./components/recipe";
 import Main from "./components/main";
 import AddRecipe from "./components/addRecipe";
 import LoginPage from "./components/loginPage";
+import RecipesLoader from "./components/recipesLoader";
 import {ProtectedRoute} from "./components/protectedRoute";
 import {useSelector} from "react-redux";
 
 const App = () => {
-    let recipesLoaded = useSelector((state) => state.recipes.recipesLoaded);
+    let isAuthenticated = useSelector((state) => state.recipes.isAuthenticated);
     return (
         <HashRouter>
+            <RecipesLoader/>
             <Routes>
-                <Route path="/" exact element={<Main/>}/>
-                <Route path="/login" exact element={<LoginPage/>}/>
-                <Route path="/recipes" exact element={
-                    <ProtectedRoute isLoggedIn={recipesLoaded}>
-                        <AllRecipes/>
-                    </ProtectedRoute>
-                }/>
-                <Route path="/recipes/add" exact element={
-                    <ProtectedRoute isLoggedIn={recipesLoaded} path={'add'}>
+                <Route path="/" element={<Main/>}/>
+                <Route path="/login" element={<LoginPage/>}/>
+                <Route path="/recipes" element={<AllRecipes/>}/>
+                <Route path="/recipes/add" element={
+                    <ProtectedRoute isLoggedIn={isAuthenticated} path={'add'}>
                         <AddRecipe/>
                     </ProtectedRoute>
                 }/>
-                <Route path="/recipes/:id" exact element={
-                    <ProtectedRoute isLoggedIn={recipesLoaded}>
-                        <Recipe/>
-                    </ProtectedRoute>
-                }/>
+                <Route path="/recipes/:id" element={<Recipe/>}/>
             </Routes>
         </HashRouter>
     );

@@ -8,13 +8,21 @@ const Recipe = () => {
     const recipes = useSelector((state) => state.recipes);
 
     useEffect(() => {
+        if (!recipes.recipesLoaded) {
+            return;
+        }
         let urlParts = window.location.hash.split('/');
         let recipeId = urlParts[urlParts.length - 1];
-        let tempRecipe = structuredClone(recipes.recipesCaleb[recipeId]);
+        let tempRecipe = recipes.recipesCaleb[recipeId];
+        if (!tempRecipe) {
+            setRecipe(null);
+            return;
+        }
+        tempRecipe = structuredClone(tempRecipe);
         tempRecipe.ingredients = addBreaks(tempRecipe.ingredients);
         tempRecipe.directions = addBreaks(tempRecipe.directions);
         setRecipe(tempRecipe);
-    }, [recipes.recipesCaleb]);
+    }, [recipes.recipesCaleb, recipes.recipesLoaded]);
 
     const addBreaks = (string) => {
         string = string + "";

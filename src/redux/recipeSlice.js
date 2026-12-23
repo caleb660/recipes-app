@@ -1,13 +1,13 @@
 import {createSlice} from '@reduxjs/toolkit'
 
-const MILLIS_IN_HOUR = 3500000; //not quite, but the token expires a little before an hour anyway
+const MILLIS_IN_HOUR = 3500000;
 const setInitialState = () => {
     const lastSave = sessionStorage.getItem("lastRecipeSave");
     const recipesCaleb = sessionStorage.getItem("recipesCaleb");
     if (lastSave && recipesCaleb && lastSave > (new Date()).getTime() - MILLIS_IN_HOUR) {
-        return {recipesCaleb: JSON.parse(recipesCaleb), recipesLoaded: true};
+        return {recipesCaleb: JSON.parse(recipesCaleb), recipesLoaded: true, isAuthenticated: false};
     }
-    return {recipesCaleb: [], recipesLoaded: false};
+    return {recipesCaleb: [], recipesLoaded: false, isAuthenticated: false};
 }
 
 const initialState = setInitialState();
@@ -31,10 +31,13 @@ export const recipeSlice = createSlice({
             state.recipesCaleb = [...state.recipesCaleb, newRecipe];
             sessionStorage.setItem("recipesCaleb", JSON.stringify(state.recipesCaleb));
         },
+        setAuthenticated: (state, action) => {
+            state.isAuthenticated = action.payload;
+        },
     },
 })
 
 // Action creators are generated for each case reducer function
-export const {setRecipes, setRecipe} = recipeSlice.actions
+export const {setRecipes, setRecipe, setAuthenticated} = recipeSlice.actions
 
 export default recipeSlice.reducer

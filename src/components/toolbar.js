@@ -3,7 +3,7 @@ import React from 'react';
 import {useSelector} from "react-redux";
 
 const Toolbar = () => {
-    let recipesLoaded = useSelector((state) => state.recipes.recipesLoaded);
+    let isAuthenticated = useSelector((state) => state.recipes.isAuthenticated);
 
     return (
         <div className="top" id="myNavbar">
@@ -11,7 +11,7 @@ const Toolbar = () => {
                 <Link to="/" className="bar-item button">HOME</Link>
                 <Link to="/recipes" className="bar-item button">ALL RECIPES</Link>
                 <Link to="/recipes/add" className="bar-item button">ADD A RECIPE</Link>
-                <Link to="/login" className="bar-item button">{recipesLoaded ? 'LOGOUT' : 'LOGIN'}</Link>
+                <Link to="/login" className="bar-item button">{isAuthenticated ? 'LOGOUT' : 'LOGIN'}</Link>
             </div>
         </div>
     );

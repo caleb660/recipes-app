@@ -1,19 +1,9 @@
-import React, {useEffect} from 'react';
+import React from 'react';
 
 import Toolbar from './toolbar';
 import AddForm from './addForm';
-import {useDispatch} from "react-redux";
-import {setRecipes} from "../redux/recipeSlice";
 
 const AddRecipe = () => {
-    const dispatch = useDispatch();
-
-    useEffect(() => {
-        if (window.gapi.client === undefined) {
-            dispatch(setRecipes([]));
-        }
-    }, [window.gapi.client]);
-
     return (
         <div className="addRecipe">
             <Toolbar/>

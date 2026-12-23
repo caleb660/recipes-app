@@ -2,69 +2,62 @@ import {useNavigate, useSearchParams} from "react-router-dom";
 import {useDispatch, useSelector} from "react-redux";
 import {useEffect, useState} from "react";
 import Toolbar from "./toolbar";
-import {setRecipes} from "../redux/recipeSlice";
-
-const CLIENT_ID = process.env.REACT_APP_CLIENT_ID;
-const API_KEY = process.env.REACT_APP_API_KEY;
-// Discovery doc URL for APIs used by the quickstart
-const DISCOVERY_DOC = 'https://sheets.googleapis.com/$discovery/rest?version=v4';
-
-// Authorization scopes required by the API; multiple scopes can be
-// included, separated by spaces.
-// const SCOPES = 'https://www.googleapis.com/auth/drive.file';
-const SCOPES = 'https://www.googleapis.com/auth/spreadsheets';
+import {
+    createTokenClient,
+    initializeGapiClient,
+    waitForGis,
+} from "../google/sheetsClient";
+import {setAuthenticated} from "../redux/recipeSlice";
 
 const LoginPage = () => {
     const navigate = useNavigate();
-    let [searchParams, setSearchParams] = useSearchParams();
-    const recipes = useSelector((state) => state.recipes);
-    const [isLoggedIn, setLoggedIn] = useState(false);
+    let [searchParams] = useSearchParams();
+    const isAuthenticated = useSelector((state) => state.recipes.isAuthenticated);
     const [isGAPIInited, setGAPIInited] = useState(false);
     const [isGISInited, setGISInited] = useState(false);
     const [tokenClient, setTokenClient] = useState(undefined);
     const dispatch = useDispatch();
 
+    useEffect(() => {
+        let cancelled = false;
+
+        initializeGapiClient()
+            .then(() => {
+                if (!cancelled) {
+                    setGAPIInited(true);
+                }
+            })
+            .catch((error) => {
+                console.error('Failed to initialize Google API client', error);
+            });
+
+        return () => {
+            cancelled = true;
+        };
+    }, []);
 
     useEffect(() => {
-        setLoggedIn(recipes.recipesLoaded);
-    }, [recipes]);
-
-
-    useEffect(() => {
-        if (!isGAPIInited) {
-            window.gapi.load('client', initializeGapiClient);
-        } else if (!isGISInited) {
-            gisLoaded();
+        if (!isGAPIInited || isGISInited) {
+            return;
         }
+
+        let cancelled = false;
+        waitForGis().then(() => {
+            if (cancelled) {
+                return;
+            }
+            const token = createTokenClient('');
+            setTokenClient(token);
+            setGISInited(true);
+        });
+
+        return () => {
+            cancelled = true;
+        };
     }, [isGAPIInited, isGISInited]);
 
     /**
-     * Callback after the API client is loaded. Loads the
-     * discovery doc to initialize the API.
-     */
-    const initializeGapiClient = async () => {
-        await window.gapi.client.init({
-            apiKey: API_KEY,
-            discoveryDocs: [DISCOVERY_DOC],
-        });
-        setGAPIInited(true);
-    };
-
-    /**
-     * Callback after Google Identity Services are loaded.
-     */
-    const gisLoaded = () => {
-        const token = window.google.accounts.oauth2.initTokenClient({
-            client_id: CLIENT_ID,
-            scope: SCOPES,
-            callback: '', // defined later
-        });
-        setTokenClient(token);
-        setGISInited(true);
-    };
-
-    /**
-     *  Sign in the user upon button click.
+     * Sign in the user upon button click. Required only for adding recipes.
      */
     const logIn = () => {
         let token = tokenClient;
@@ -73,8 +66,8 @@ const LoginPage = () => {
                 console.log("welp this blew up");
                 throw (resp);
             }
-            await saveRecipes();
-            setLoggedIn(true);
+            dispatch(setAuthenticated(true));
+            navigateToIntendedPage();
         };
 
         if (window.gapi.client.getToken() === null) {
@@ -88,7 +81,7 @@ const LoginPage = () => {
     }
 
     /**
-     *  Sign out the user upon button click.
+     * Sign out the user upon button click.
      */
     const logOut = () => {
         const token = window.gapi.client.getToken();
@@ -96,40 +89,7 @@ const LoginPage = () => {
             window.google.accounts.oauth2.revoke(token.access_token);
             window.gapi.client.setToken('');
         }
-        setLoggedIn(false);
-        dispatch(setRecipes([]));
-    };
-
-    const saveRecipes = async () => {
-        window.gapi.client.sheets.spreadsheets.values.get({
-            spreadsheetId: '11C_U7Xm2X43oT30uS2T4-T8HcrNLvfW-mYZKuhqEzNg',
-            range: 'recipeServerSpreadsheet!A2:E'
-        })
-            .then((response) => {
-                const range = response.result;
-                if (!range || !range.values || range.values.length === 0) {
-                    console.log('No values found.');
-                    return;
-                }
-
-                // Flatten to string to display
-                let recipeArr = [];
-                let counter = 0;
-                for (const value of range.values) {
-                    recipeArr.push({
-                        id: counter++,
-                        title: value[0],
-                        contributor: value[1],
-                        category: value[2],
-                        ingredients: value[3],
-                        directions: value[4]
-                    })
-                }
-                dispatch(setRecipes(recipeArr));
-                navigateToIntendedPage();
-            }).catch(() => {
-            alert("You do not have access to the spreadsheet. Ask Caleb for access");
-        })
+        dispatch(setAuthenticated(false));
     };
 
     const navigateToIntendedPage = () => {
@@ -143,10 +103,11 @@ const LoginPage = () => {
             <Toolbar/>
             <br/>
             <h1 className='center'>Authenticate With Google</h1>
+            <p className='center'>Sign in is only required when adding a recipe.</p>
             {isGAPIInited && isGISInited ?
 
                 <div className={'center'}>
-                    {isLoggedIn ? (
+                    {isAuthenticated ? (
                         <button className={'loginButton'} onClick={logOut}>Logout</button>
                     ) : (
                         <button className={'loginButton'} onClick={logIn}>Login</button>
